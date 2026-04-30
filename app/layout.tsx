@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { SmoothScroll } from "@/app/components/ux/SmoothScroll";
+import { ScrollProgressBar } from "@/app/components/ux/ScrollProgressBar";
+import { CustomCursor } from "@/app/components/ux/CustomCursor";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -13,9 +16,27 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Bernardo Frederick Kowe — Full-Stack Developer & Business Technologist",
+  metadataBase: new URL("https://bernardofkowe.dev"),
+  title: {
+    default:
+      "Bernardo Frederick Kowe — Information System for Business Student",
+    template: "%s · Bernardo Frederick Kowe",
+  },
   description:
-    "Information System for Business student specializing in Laravel, SwiftUI & MySQL. Building digital solutions that solve real business problems.",
+    "Information System for Business student specializing in Laravel, SwiftUI & MySQL. I build digital solutions that solve real business problems — bridging technology and business impact.",
+  openGraph: {
+    type: "website",
+    title: "Bernardo Frederick Kowe — Information System for Business Student",
+    description:
+      "Technology‑Business Bridge portfolio: case studies, skills, experience, and achievements.",
+    url: "https://bernardofkowe.dev",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bernardo Frederick Kowe",
+    description:
+      "Information System for Business student. Full‑stack developer bridging technology and business impact.",
+  },
 };
 
 export default function RootLayout({
@@ -28,7 +49,12 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased bg-bg text-offwhite`}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <SmoothScroll />
+        <ScrollProgressBar />
+        <CustomCursor />
+        {children}
+      </body>
     </html>
   );
 }

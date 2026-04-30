@@ -24,6 +24,8 @@ export type ProjectItem = {
   title: string;
   subtitle: string;
   description: string;
+  problemStatement: string;
+  solutionApproach: string;
   tech: string[];
 };
 
@@ -117,6 +119,10 @@ export const projects: ProjectItem[] = [
     subtitle: "E‑Commerce platform (Laravel + Cloud MySQL Aiven)",
     description:
       "Full‑stack e‑commerce system that digitizes inventory and ordering flow, with admin dashboard and cloud database reliability.",
+    problemStatement:
+      "Toko sepatu lokal mengandalkan sistem pemesanan manual (via WhatsApp atau catatan) yang tidak efisien: tidak ada visibilitas stok real-time, sulit melacak pesanan, dan katalog produk tidak mudah diakses pelanggan baru secara online.",
+    solutionApproach:
+      "Dibangun platform e-commerce full-stack menggunakan Laravel sebagai backbone MVC. Database dirancang dengan relasi tepat antara tabel products, orders, categories, dan users. Cloud MySQL via Aiven memastikan akses data aman dan skalabel. Disediakan CRUD untuk manajemen produk, admin dashboard dengan laporan, dan UX checkout yang disederhanakan — mengubah proses pemesanan dari 5 langkah manual menjadi 3 klik digital.",
     tech: ["Laravel", "PHP", "MySQL (Aiven)", "HTML/CSS", "JavaScript"],
   },
   {
@@ -125,6 +131,10 @@ export const projects: ProjectItem[] = [
     subtitle: "PC rental management (C# + MySQL)",
     description:
       "Desktop system for internet café operations: real‑time PC status board, automatic billing, and integrated cashier flow.",
+    problemStatement:
+      "Internet café (warnet) masih menggunakan pencatatan manual: staff harus memantau PC mana yang tersedia secara visual, menghitung tagihan sewa waktu secara manual, dan tidak ada sistem terintegrasi untuk mengelola menu makanan/minuman bersama sewa PC.",
+    solutionApproach:
+      "Sistem manajemen warnet desktop berbasis C# dengan real-time PC status monitoring. Database MySQL dirancang dengan skema: tabel PC (status, rental history), member, consumable (menu F&B), dan transaksi terintegrasi. Fitur utama: timer otomatis per sesi, modul kasir yang menggabungkan tagihan sewa + makanan, serta history report per shift.",
     tech: ["C#", "MySQL", "Windows Forms/WPF"],
   },
   {
@@ -133,6 +143,10 @@ export const projects: ProjectItem[] = [
     subtitle: "iOS invoice generator (SwiftUI + Firebase)",
     description:
       "A single dashboard for freelancers to manage projects, generate invoices, and track payment status with real‑time sync.",
+    problemStatement:
+      "Freelancer yang bekerja di beberapa platform (Fiverr, Upwork, dll) mengalami fragmentasi data: project di satu platform, invoice di spreadsheet lain, payment status di tempat lain. Administrative overhead yang tinggi mengurangi waktu produktif untuk kerja aktual.",
+    solutionApproach:
+      "Aplikasi iOS sebagai single dashboard untuk aktivitas freelance. Firebase Firestore digunakan sebagai real-time database agar data sinkron di semua device, dan Firebase Auth untuk keamanan data keuangan. SwiftUI menghadirkan UI adaptif dengan gesture navigation yang intuitif. Sistem mendukung pembuatan invoice otomatis dari data project yang sudah tersimpan.",
     tech: ["SwiftUI", "Swift", "Firebase", "SwiftData"],
   },
   {
@@ -141,6 +155,10 @@ export const projects: ProjectItem[] = [
     subtitle: "Healthy meal plan platform (Laravel + Aiven)",
     description:
       "Meal planning and ordering experience designed from user research, with personalized plans and nutritional transparency.",
+    problemStatement:
+      "Orang tua sibuk kesulitan menyediakan makanan bergizi dan bervariasi untuk anak. Tidak ada platform yang menawarkan meal plan lengkap dengan detail nutrisi, bahan-bahan yang jelas, dan kemudahan pemesanan langsung — semuanya dalam satu tempat.",
+    solutionApproach:
+      "Platform web berbasis Laravel dengan personalized meal plan berdasarkan profil anak (usia, alergi), katalog menu dengan detail nutrisi lengkap, ingredient transparency, dan checkout yang disederhanakan. Database MySQL di Aiven Cloud memastikan reliabilitas tinggi. Dibangun dengan pendekatan entrepreneurship: riset user via survey dan interview sebelum development.",
     tech: ["Laravel", "MySQL (Aiven)", "HTML/CSS", "JavaScript"],
   },
   {
@@ -149,6 +167,10 @@ export const projects: ProjectItem[] = [
     subtitle: "Auto parts inventory system (C# + MySQL)",
     description:
       "Inventory & transaction tracking that turns manual bookkeeping into an accurate, staff-friendly digital workflow.",
+    problemStatement:
+      "Toko onderdil motor Pusaka Motor mengandalkan pencatatan manual dengan buku tulis selama puluhan tahun. Dampaknya: stok tidak akurat (sering selisih), laporan keuangan terlambat, sulit melacak riwayat pembelian supplier, dan tidak ada visibilitas profit real-time.",
+    solutionApproach:
+      "Sistem manajemen inventaris desktop berbasis C# dengan database MySQL lokal. Skema database mendukung katalog produk (kode, nama, brand, harga beli/jual, stok), manajemen supplier, transaksi pembelian & penjualan, data karyawan, dan laporan keuangan otomatis. Antarmuka dibuat sederhana agar staff non-tech bisa menggunakan tanpa pelatihan panjang.",
     tech: ["C#", "MySQL", "Windows Forms"],
   },
 ];
@@ -159,8 +181,10 @@ export const experience: TimelineItem[] = [
     org: "Algorithm & Programming Language · Universitas Ciputra",
     period: "Sep 2024 – Jan 2025",
     bullets: [
-      "Assisted labs for 20+ students and supported assignments review.",
-      "Strengthened communication, teaching, and code review skills.",
+      "Asistensi pengajaran dan lab session untuk 20+ mahasiswa.",
+      "Membantu klarifikasi konsep pemrograman dan penilaian tugas.",
+      "Mendukung engagement dan kemajuan belajar mahasiswa.",
+      "Skill yang diasah: Communication, Teaching, Code Review.",
     ],
   },
   {
@@ -168,8 +192,9 @@ export const experience: TimelineItem[] = [
     org: "Mentoring Department · Universitas Ciputra",
     period: "Jun 2024 – Jul 2025",
     bullets: [
-      "Mentored 8 mentees through regular leadership and growth sessions.",
-      "Practiced empathy, active listening, and coaching.",
+      "Membimbing 8 mentee melalui sesi rutin tentang leadership dan personal development.",
+      "Mendorong partisipasi aktif dalam kegiatan kampus.",
+      "Skill yang diasah: Empathy, Active Listening, Coaching.",
     ],
   },
   {
@@ -177,8 +202,10 @@ export const experience: TimelineItem[] = [
     org: "UKM UC Choir · Universitas Ciputra",
     period: "May 2025 – May 2026",
     bullets: [
-      "Owned administration and financial reporting with stakeholders.",
-      "Improved organizational cadence and budget discipline.",
+      "Manajemen administrasi dan keuangan organisasi secara penuh (UKM UC Choir).",
+      "Penyusunan anggaran, laporan keuangan berkala, dan proposal strategis.",
+      "Koordinasi dengan stakeholder eksternal dan sponsor.",
+      "Skill yang diasah: Financial Management, Organizational Skills, Stakeholder Communication.",
     ],
   },
 ];
@@ -190,7 +217,7 @@ export const achievements: AchievementItem[] = [
     level: "National",
     year: "2025",
     description:
-      "Represented Universitas Ciputra nationally with Connexa — an inclusive tech platform concept focused on sign language and job listings for people with disabilities.",
+      "Finalis nasional P2MW mewakili Universitas Ciputra. Connexa adalah konsep platform inklusif yang menghubungkan bahasa isyarat dan job-listing untuk penyandang disabilitas — menonjolkan Digital Business Strategy, Inclusive Technology, dan kolaborasi lintas sektor.",
   },
   {
     title: "National Finalist — LO Kreatif UI/UX Competition",

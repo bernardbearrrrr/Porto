@@ -13,11 +13,15 @@ export function AnimatedCounter({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const inView = useInView(ref, { once: false, amount: 0.6 });
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView) {
+      // Reset when leaving viewport so it can retrigger.
+      const raf = requestAnimationFrame(() => setDisplay(0));
+      return () => cancelAnimationFrame(raf);
+    }
     let raf = 0;
     const start = performance.now();
     const from = 0;

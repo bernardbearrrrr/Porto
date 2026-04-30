@@ -32,3 +32,9 @@ html {
   background: color-mix(in oklab, var(--accent) 45%, black);
   color: var(--foreground);
 }
+
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+}
