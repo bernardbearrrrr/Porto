@@ -12,7 +12,7 @@ import { Card } from "@/app/components/ui/Card";
 import { Trophy } from "lucide-react";
 
 export default function Home() {
-  const topProjects = projects.slice(0, 3);
+  const topProjects = projects.slice(0, 2);
   const topExperience = experience.slice(0, 2);
   const topAchievements = achievements.slice(0, 2);
 

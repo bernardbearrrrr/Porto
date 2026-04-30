@@ -74,7 +74,17 @@ export default function ProjectDetailPage({
                       <ArrowUpRight className="h-4 w-4" />
                       View Source Code on GitHub
                     </a>
-                  ) : null}
+                  ) : (
+                    <a
+                      href="https://github.com/BearBranddddd"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-accent/60 bg-accent/10 px-6 py-3 text-sm font-semibold text-offwhite transition hover:bg-accent/20"
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                      GitHub Profile
+                    </a>
+                  )}
                   {project.liveUrl ? (
                     <a
                       href={project.liveUrl}
