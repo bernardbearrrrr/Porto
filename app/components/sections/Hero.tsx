@@ -12,7 +12,6 @@ export function Hero() {
     <section id="hero" className="relative overflow-hidden pt-28 sm:pt-32">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(800px_circle_at_85%_15%,rgba(233,69,96,0.14),transparent_55%),radial-gradient(700px_circle_at_15%_10%,rgba(15,52,96,0.18),transparent_60%)]" />
-        <div className="absolute inset-0 opacity-[0.35] [background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:72px_72px]" />
       </div>
 
       <Container>

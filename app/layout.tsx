@@ -4,6 +4,7 @@ import "./globals.css";
 import { SmoothScroll } from "@/app/components/ux/SmoothScroll";
 import { ScrollProgressBar } from "@/app/components/ux/ScrollProgressBar";
 import { CustomCursor } from "@/app/components/ux/CustomCursor";
+import { PageTransition } from "@/app/components/ux/PageTransition";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -53,7 +54,7 @@ export default function RootLayout({
         <SmoothScroll />
         <ScrollProgressBar />
         <CustomCursor />
-        {children}
+        <PageTransition>{children}</PageTransition>
       </body>
     </html>
   );

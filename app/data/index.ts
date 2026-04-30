@@ -1,6 +1,6 @@
 export type NavItem = {
   label: string;
-  href: `#${string}`;
+  href: string;
 };
 
 export type StatItem = {
@@ -26,6 +26,8 @@ export type ProjectItem = {
   description: string;
   problemStatement: string;
   solutionApproach: string;
+  sourceUrl?: string;
+  liveUrl?: string;
   tech: string[];
 };
 
@@ -49,7 +51,7 @@ export type SocialLink = {
   href: string;
 };
 
-export const nav: NavItem[] = [
+export const navHome: NavItem[] = [
   { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
@@ -57,6 +59,14 @@ export const nav: NavItem[] = [
   { label: "Experience", href: "#experience" },
   { label: "Achievements", href: "#achievements" },
   { label: "Contact", href: "#contact" },
+];
+
+export const navSite: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "Experience", href: "/experience" },
+  { label: "Achievements", href: "/achievements" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const hero = {
@@ -123,6 +133,7 @@ export const projects: ProjectItem[] = [
       "Toko sepatu lokal mengandalkan sistem pemesanan manual (via WhatsApp atau catatan) yang tidak efisien: tidak ada visibilitas stok real-time, sulit melacak pesanan, dan katalog produk tidak mudah diakses pelanggan baru secara online.",
     solutionApproach:
       "Dibangun platform e-commerce full-stack menggunakan Laravel sebagai backbone MVC. Database dirancang dengan relasi tepat antara tabel products, orders, categories, dan users. Cloud MySQL via Aiven memastikan akses data aman dan skalabel. Disediakan CRUD untuk manajemen produk, admin dashboard dengan laporan, dan UX checkout yang disederhanakan — mengubah proses pemesanan dari 5 langkah manual menjadi 3 klik digital.",
+    liveUrl: "https://brrrr.sift-uc.id",
     tech: ["Laravel", "PHP", "MySQL (Aiven)", "HTML/CSS", "JavaScript"],
   },
   {
@@ -135,6 +146,8 @@ export const projects: ProjectItem[] = [
       "Internet café (warnet) masih menggunakan pencatatan manual: staff harus memantau PC mana yang tersedia secara visual, menghitung tagihan sewa waktu secara manual, dan tidak ada sistem terintegrasi untuk mengelola menu makanan/minuman bersama sewa PC.",
     solutionApproach:
       "Sistem manajemen warnet desktop berbasis C# dengan real-time PC status monitoring. Database MySQL dirancang dengan skema: tabel PC (status, rental history), member, consumable (menu F&B), dan transaksi terintegrasi. Fitur utama: timer otomatis per sesi, modul kasir yang menggabungkan tagihan sewa + makanan, serta history report per shift.",
+    liveUrl:
+      "https://drive.google.com/drive/folders/1F4MQnfwk4UEwi2g3S3MtEz9dkZ_iH4Lu?usp=sharing",
     tech: ["C#", "MySQL", "Windows Forms/WPF"],
   },
   {
@@ -147,6 +160,7 @@ export const projects: ProjectItem[] = [
       "Freelancer yang bekerja di beberapa platform (Fiverr, Upwork, dll) mengalami fragmentasi data: project di satu platform, invoice di spreadsheet lain, payment status di tempat lain. Administrative overhead yang tinggi mengurangi waktu produktif untuk kerja aktual.",
     solutionApproach:
       "Aplikasi iOS sebagai single dashboard untuk aktivitas freelance. Firebase Firestore digunakan sebagai real-time database agar data sinkron di semua device, dan Firebase Auth untuk keamanan data keuangan. SwiftUI menghadirkan UI adaptif dengan gesture navigation yang intuitif. Sistem mendukung pembuatan invoice otomatis dari data project yang sudah tersimpan.",
+    sourceUrl: "https://github.com/BearBranddddd/ALP_MobComp",
     tech: ["SwiftUI", "Swift", "Firebase", "SwiftData"],
   },
   {
@@ -159,6 +173,7 @@ export const projects: ProjectItem[] = [
       "Orang tua sibuk kesulitan menyediakan makanan bergizi dan bervariasi untuk anak. Tidak ada platform yang menawarkan meal plan lengkap dengan detail nutrisi, bahan-bahan yang jelas, dan kemudahan pemesanan langsung — semuanya dalam satu tempat.",
     solutionApproach:
       "Platform web berbasis Laravel dengan personalized meal plan berdasarkan profil anak (usia, alergi), katalog menu dengan detail nutrisi lengkap, ingredient transparency, dan checkout yang disederhanakan. Database MySQL di Aiven Cloud memastikan reliabilitas tinggi. Dibangun dengan pendekatan entrepreneurship: riset user via survey dan interview sebelum development.",
+    sourceUrl: "https://github.com/SpacePeanut/deilaravel",
     tech: ["Laravel", "MySQL (Aiven)", "HTML/CSS", "JavaScript"],
   },
   {
@@ -171,6 +186,8 @@ export const projects: ProjectItem[] = [
       "Toko onderdil motor Pusaka Motor mengandalkan pencatatan manual dengan buku tulis selama puluhan tahun. Dampaknya: stok tidak akurat (sering selisih), laporan keuangan terlambat, sulit melacak riwayat pembelian supplier, dan tidak ada visibilitas profit real-time.",
     solutionApproach:
       "Sistem manajemen inventaris desktop berbasis C# dengan database MySQL lokal. Skema database mendukung katalog produk (kode, nama, brand, harga beli/jual, stok), manajemen supplier, transaksi pembelian & penjualan, data karyawan, dan laporan keuangan otomatis. Antarmuka dibuat sederhana agar staff non-tech bisa menggunakan tanpa pelatihan panjang.",
+    liveUrl:
+      "https://drive.google.com/drive/folders/19jgPVVPBAF5yBnFMh-zs80YwjIy0142W?usp=sharing",
     tech: ["C#", "MySQL", "Windows Forms"],
   },
 ];

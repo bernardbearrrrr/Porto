@@ -4,6 +4,8 @@ import type { NavItem } from "@/app/data";
 import { Download, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState<string>(ids[0] ?? "hero");
@@ -38,11 +40,16 @@ export function Navbar({
   items: NavItem[];
   cvHref: string;
 }) {
-  const ids = useMemo(
-    () => items.map((i) => i.href.replace(/^#/, "")),
+  const pathname = usePathname();
+  const anchorIds = useMemo(
+    () =>
+      items
+        .map((i) => i.href)
+        .filter((h) => h.startsWith("#"))
+        .map((h) => h.replace(/^#/, "")),
     [items]
   );
-  const active = useActiveSection(ids);
+  const active = useActiveSection(anchorIds);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -63,8 +70,8 @@ export function Navbar({
           ].join(" ")}
         >
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-            <a
-              href="#hero"
+            <Link
+              href="/"
               className="group flex items-center gap-2 font-semibold tracking-tight text-offwhite"
               onClick={() => setOpen(false)}
             >
@@ -72,16 +79,24 @@ export function Navbar({
                 <span className="font-mono text-sm text-accent">BFK</span>
               </span>
               <span className="hidden sm:block">Bernardo</span>
-            </a>
+            </Link>
 
             <nav className="hidden items-center gap-6 md:flex">
               {items.map((item) => {
-                const id = item.href.replace(/^#/, "");
-                const isActive = active === id;
+                const isAnchor = item.href.startsWith("#");
+                const id = isAnchor ? item.href.replace(/^#/, "") : item.href;
+                const isActive = isAnchor
+                  ? pathname === "/" && active === id
+                  : pathname === item.href ||
+                    (item.href !== "/" && pathname.startsWith(item.href));
                 return (
-                  <a
+                  <Link
                     key={item.href}
-                    href={item.href}
+                    href={
+                      isAnchor && pathname !== "/"
+                        ? `/${item.href}`
+                        : item.href
+                    }
                     className={[
                       "relative text-sm font-medium text-offwhite/80 transition hover:text-offwhite",
                       isActive ? "text-offwhite" : "",
@@ -94,7 +109,7 @@ export function Navbar({
                         className="absolute -bottom-2 left-0 right-0 h-px bg-accent"
                       />
                     ) : null}
-                  </a>
+                  </Link>
                 );
               })}
             </nav>
@@ -154,12 +169,20 @@ export function Navbar({
 
               <div className="flex flex-col gap-1">
                 {items.map((item) => {
-                  const id = item.href.replace(/^#/, "");
-                  const isActive = active === id;
+                  const isAnchor = item.href.startsWith("#");
+                  const id = isAnchor ? item.href.replace(/^#/, "") : item.href;
+                  const isActive = isAnchor
+                    ? pathname === "/" && active === id
+                    : pathname === item.href ||
+                      (item.href !== "/" && pathname.startsWith(item.href));
                   return (
-                    <a
+                    <Link
                       key={item.href}
-                      href={item.href}
+                      href={
+                        isAnchor && pathname !== "/"
+                          ? `/${item.href}`
+                          : item.href
+                      }
                       onClick={() => setOpen(false)}
                       className={[
                         "rounded-xl px-3 py-3 text-sm font-medium transition",
@@ -169,7 +192,7 @@ export function Navbar({
                       ].join(" ")}
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   );
                 })}
               </div>
