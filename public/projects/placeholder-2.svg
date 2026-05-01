@@ -1,0 +1,14 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="32" fill="#0D0D0D"/>
+  <rect x="48" y="48" width="1104" height="624" rx="28" fill="#1A1A2E" stroke="rgba(240,240,240,0.10)"/>
+  <text x="96" y="140" fill="#F0F0F0" font-family="Inter, system-ui, sans-serif" font-size="36" font-weight="700">Architecture / Flow</text>
+  <text x="96" y="184" fill="rgba(240,240,240,0.70)" font-family="Inter, system-ui, sans-serif" font-size="20">Placeholder  add diagrams / UI screens</text>
+  <rect x="96" y="240" width="310" height="160" rx="20" fill="rgba(13,13,13,0.55)" stroke="rgba(240,240,240,0.10)"/>
+  <rect x="445" y="240" width="310" height="160" rx="20" fill="rgba(13,13,13,0.55)" stroke="rgba(240,240,240,0.10)"/>
+  <rect x="794" y="240" width="310" height="160" rx="20" fill="rgba(13,13,13,0.55)" stroke="rgba(240,240,240,0.10)"/>
+  <path d="M406 320H445" stroke="#E94560" stroke-width="6" stroke-linecap="round"/>
+  <path d="M755 320H794" stroke="#E94560" stroke-width="6" stroke-linecap="round"/>
+  <rect x="96" y="440" width="1008" height="164" rx="24" fill="rgba(13,13,13,0.55)" stroke="rgba(240,240,240,0.10)"/>
+  <path d="M140 520H1060" stroke="rgba(240,240,240,0.18)" stroke-width="6" stroke-linecap="round"/>
+</svg>
+

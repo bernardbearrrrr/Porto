@@ -1,0 +1,13 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="32" fill="#0D0D0D"/>
+  <rect x="48" y="48" width="1104" height="624" rx="28" fill="#1A1A2E" stroke="rgba(240,240,240,0.10)"/>
+  <circle cx="96" cy="96" r="10" fill="#E94560"/>
+  <circle cx="128" cy="96" r="10" fill="rgba(240,240,240,0.20)"/>
+  <circle cx="160" cy="96" r="10" fill="rgba(240,240,240,0.20)"/>
+  <text x="96" y="160" fill="#F0F0F0" font-family="Inter, system-ui, sans-serif" font-size="44" font-weight="700">Product Screenshot</text>
+  <text x="96" y="212" fill="rgba(240,240,240,0.70)" font-family="Inter, system-ui, sans-serif" font-size="22">Placeholder  replace with real images later</text>
+  <rect x="96" y="268" width="1008" height="336" rx="24" fill="rgba(13,13,13,0.55)" stroke="rgba(240,240,240,0.10)"/>
+  <path d="M140 560L300 420L420 520L520 460L680 560H140Z" fill="rgba(233,69,96,0.25)"/>
+  <path d="M740 520C780 460 840 440 900 460C960 480 1000 530 1020 580H740V520Z" fill="rgba(15,52,96,0.35)"/>
+</svg>
+
